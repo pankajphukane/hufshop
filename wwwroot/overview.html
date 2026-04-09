@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HufShop Overview</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav class="top-nav" aria-label="Primary">
+        <a href="index.html" title="Go to landing page">Home</a>
+        <a href="overview.html" title="Go to overview list">Overview</a>
+        <a href="editor.html" title="Open item editor">Add Item</a>
+    </nav>
+    <main class="container">
+        <h1>Huf Shop - Overview</h1>
+        <div class="toolbar">
+            <button id="newItemBtn" type="button" title="Create a new item" aria-label="Create new item">➕</button>
+            <input id="minPrice" type="number" step="0.01" placeholder="Min price" title="Filter by minimum price" aria-label="Minimum price">
+            <input id="maxPrice" type="number" step="0.01" placeholder="Max price" title="Filter by maximum price" aria-label="Maximum price">
+            <button id="applyFilterBtn" type="button" title="Apply selected filters" aria-label="Apply filters">✔</button>
+            <button id="exportBtn" type="button" title="Export current filtered list to Excel" aria-label="Export to Excel">⬇</button>
+        </div>
+
+        <div class="table-wrap">
+            <table id="itemTable">
+                <thead>
+                    <tr>
+                        <th class="sortable" data-sort="shopitemid" title="Sort by item number">Item #</th>
+                        <th class="sortable" data-sort="title" title="Sort by title">Title</th>
+                        <th class="sortable" data-sort="titel" title="Sort by titel">Titel</th>
+                        <th title="Description filter">Description</th>
+                        <th class="sortable" data-sort="price" title="Sort by price">Price</th>
+                        <th>Status</th>
+                        <th>View more</th>
+                        <th>Delete</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <th>
+                            <select id="titleFilter" title="Filter by English title" aria-label="Title filter">
+                                <option value="">All</option>
+                            </select>
+                        </th>
+                        <th>
+                            <select id="titelFilter" title="Filter by German titel" aria-label="Titel filter">
+                                <option value="">All</option>
+                            </select>
+                        </th>
+                        <th>
+                            <input id="descriptionFilter" type="search" placeholder="Search description" title="Search by description text" aria-label="Description search">
+                        </th>
+                        <th></th>
+                        <th>
+                            <select id="activeFilter" title="Filter by active status" aria-label="Status filter">
+                                <option value="">All</option>
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="pager">
+            <button id="prevBtn" type="button" title="Go to previous page" aria-label="Previous page">◀</button>
+            <span id="pagingText"></span>
+            <button id="nextBtn" type="button" title="Go to next page" aria-label="Next page">▶</button>
+            <label for="pageSizeSelect" title="Records per page">Page size</label>
+            <select id="pageSizeSelect" title="Select number of records per page" aria-label="Page size">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+            </select>
+        </div>
+    </main>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
