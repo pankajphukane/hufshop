@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HufShop Item Editor</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav class="top-nav" aria-label="Primary">
+        <a href="index.html" title="Go to landing page">Home</a>
+        <a href="overview.html" title="Go to overview list">Overview</a>
+        <a href="editor.html?return=overview" title="Open item editor">Add Item</a>
+    </nav>
+    <main class="container editor">
+        <h1>HufShop - Item Editor</h1>
+        <div class="toolbar">
+            <button id="backBtn" type="button" title="Back to overview list" aria-label="Back">◀</button>
+            <button id="saveBtn" type="button" title="Save item details" aria-label="Save">💾</button>
+            <button id="deleteBtn" type="button" title="Delete this item" aria-label="Delete">🗑</button>
+        </div>
+
+        <form id="itemForm">
+            <input id="itemId" type="hidden">
+            <div class="form-row"><label for="title">Title / Titel (English)</label><input id="title" required maxlength="255" title="Enter English title" aria-label="English title"></div>
+            <div class="form-row"><label for="titel">Titel (Deutsch)</label><input id="titel" required maxlength="255" title="Enter German titel" aria-label="German titel"></div>
+            <div class="form-row"><label for="beschreibung">Beschreibung</label><textarea id="beschreibung" required maxlength="1000" title="Enter German description" aria-label="German description"></textarea></div>
+            <div class="form-row"><label for="description">Description</label><textarea id="description" required maxlength="255" title="Enter English description" aria-label="English description"></textarea></div>
+            <div class="form-row"><label for="price">Price</label><input id="price" type="number" step="0.01" required title="Enter item price" aria-label="Price"></div>
+            <div class="form-row inline">
+                <label for="isActive">Is Active</label>
+                <input id="isActive" type="checkbox" checked title="Toggle active status" aria-label="Is active">
+            </div>
+            <div class="form-row"><label for="userName">User Name</label><input id="userName" value="admin" required maxlength="50" title="Enter current user name" aria-label="User name"></div>
+            <div class="form-row">
+                <label for="imageFile">Image</label>
+                <input id="imageFile" type="file" accept="image/*" title="Upload item image" aria-label="Upload image">
+                <img id="imagePreview" class="preview" alt="Item image preview">
+            </div>
+        </form>
+        <p id="formMessage"></p>
+    </main>
+
+    <script src="js/editor.js"></script>
+</body>
+</html>

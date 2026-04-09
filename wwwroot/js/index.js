@@ -82,7 +82,7 @@ function renderRows(rows) {
       <td>${item.description}</td>
       <td>${Number(item.price).toFixed(2)}</td>
       <td>${item.isActive ? "Active" : "Inactive"}</td>
-      <td><a href="editor.html?id=${item.shopItemId}">View more</a></td>
+      <td><a href="editor.html?id=${item.shopItemId}&return=overview">View more</a></td>
       <td><button type="button" class="delete-row-btn" data-id="${item.shopItemId}" title="Delete this record" aria-label="Delete record">🗑</button></td>
     `;
     tbody.appendChild(tr);
@@ -110,8 +110,12 @@ document.getElementById("applyFilterBtn").addEventListener("click", () => {
   loadItems();
 });
 
+document.getElementById("backHomeBtn").addEventListener("click", () => {
+  window.location.href = "index.html";
+});
+
 document.getElementById("newItemBtn").addEventListener("click", () => {
-  window.location.href = "editor.html";
+  window.location.href = "editor.html?return=overview";
 });
 
 document.getElementById("prevBtn").addEventListener("click", () => {

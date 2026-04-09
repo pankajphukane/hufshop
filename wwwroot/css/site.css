@@ -10,6 +10,7 @@ button { background: #2f6da8; color: #fff; border: 0; padding: 8px 12px; cursor:
 button:hover { opacity: 0.9; }
 .btn-link { display: inline-block; background: #2f6da8; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 4px; font-weight: 600; }
 .btn-link.secondary { background: #4b5563; }
+.icon-text-btn { min-width: 120px; font-size: 14px; font-weight: 600; }
 input, select, textarea { border: 1px solid #bbb; padding: 7px; }
 table { width: 100%; border-collapse: collapse; background: #fff; }
 th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
@@ -32,10 +33,24 @@ thead select, thead input { width: 100%; }
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .product-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; }
 .card-icon { font-size: 28px; margin-bottom: 8px; }
+.tile-layout { display: grid; grid-template-columns: 42% 1fr; gap: 12px; align-items: start; }
+.tile-image { width: 100%; height: 160px; object-fit: cover; border: 1px solid #d1d5db; border-radius: 8px; }
+.tile-meta h3 { margin: 0 0 8px; }
+.tile-meta p { margin: 4px 0; }
+.tile-actions { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+.more-btn { border-radius: 4px; padding: 10px 14px; line-height: 1; }
+
+.modal { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.56); display: grid; place-items: center; z-index: 2000; }
+.modal[hidden] { display: none !important; }
+.modal-content { width: min(640px, 92vw); background: #fff; border-radius: 10px; border: 1px solid #d1d5db; padding: 14px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.modal-head h3 { margin: 0; }
+#descModalText { white-space: pre-wrap; line-height: 1.45; }
 
 @media (max-width: 900px) {
   .container { margin: 12px; padding: 14px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile-layout { grid-template-columns: 1fr; }
   .editor .form-row,
   .editor .form-row.inline { grid-template-columns: 1fr; }
   .preview { width: 100%; max-width: 260px; height: auto; aspect-ratio: 14 / 9; }
@@ -48,4 +63,6 @@ thead select, thead input { width: 100%; }
   .toolbar input, .toolbar select { min-width: 100%; }
   .pager { flex-wrap: wrap; }
   .product-grid { grid-template-columns: 1fr; }
+  .tile-layout { grid-template-columns: 1fr; }
+  .tile-image { height: 210px; }
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HufShop Landing</title>
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+    <nav class="top-nav" aria-label="Primary">
+        <a href="index.html" title="Go to landing page">Home</a>
+        <a href="overview.html" title="Go to overview list">Overview</a>
+        <a href="editor.html?return=home" title="Open item editor">Add Item</a>
+    </nav>
+    <main class="container landing">
+        <header class="hero">
+            <div class="hero-content">
+                <h1>HufShop Portal</h1>
+                <p>Your parts catalog and item management in one place.</p>
+                <div class="hero-actions">
+                    <a class="btn-link" href="overview.html" title="Open item overview" aria-label="Open item overview">Browse Items</a>
+                    <a class="btn-link secondary" href="editor.html?return=home" title="Create a new item" aria-label="Create a new item">Add Item</a>
+                </div>
+            </div>
+        </header>
+
+        <section>
+            <h2>Items</h2>
+            <div id="tilesGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <div id="descModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="descModalTitle" hidden>
+        <div class="modal-content">
+            <div class="modal-head">
+                <h3 id="descModalTitle">Item Description</h3>
+                <button id="closeModalBtn" type="button" title="Close popup" aria-label="Close">✖</button>
+            </div>
+            <p id="descModalText"></p>
+        </div>
+    </div>
+
+    <script src="js/landing.js"></script>
+</body>
+</html>

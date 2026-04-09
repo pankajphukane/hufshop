@@ -1,7 +1,9 @@
 const url = new URL(window.location.href);
 const itemId = url.searchParams.get("id");
+const returnTo = getReturnTarget();
 const msg = document.getElementById("formMessage");
 const preview = document.getElementById("imagePreview");
+let selectedPreviewObjectUrl = null;
 const PLACEHOLDER_IMAGE =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -17,6 +19,16 @@ preview.src = PLACEHOLDER_IMAGE;
 preview.onerror = () => {
   preview.src = PLACEHOLDER_IMAGE;
 };
+
+function getReturnTarget() {
+  const route = (url.searchParams.get("return") || "").toLowerCase();
+  if (route === "home") return "index.html";
+  if (route === "overview") return "overview.html";
+
+  const ref = document.referrer.toLowerCase();
+  if (ref.includes("/index.html")) return "index.html";
+  return "overview.html";
+}
 
 function itemPayload() {
   return {
@@ -77,11 +89,10 @@ async function saveItem() {
   const saved = await response.json();
   const effectiveId = isUpdate ? itemId : saved.shopItemId;
   await uploadImageIfSelected(effectiveId);
-  showMessage("Item saved successfully.");
-
-  if (!isUpdate) {
-    window.location.href = `editor.html?id=${effectiveId}`;
-  }
+  showMessage("Item saved successfully. Redirecting...");
+  setTimeout(() => {
+    window.location.href = returnTo;
+  }, 350);
 }
 
 async function uploadImageIfSelected(id) {
@@ -102,13 +113,23 @@ async function deleteItem() {
     return;
   }
 
-  window.location.href = "overview.html";
+  window.location.href = returnTo;
 }
 
 document.getElementById("backBtn").addEventListener("click", () => {
-  window.location.href = "overview.html";
+  window.location.href = returnTo;
 });
 document.getElementById("saveBtn").addEventListener("click", saveItem);
 document.getElementById("deleteBtn").addEventListener("click", deleteItem);
+document.getElementById("imageFile").addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  if (selectedPreviewObjectUrl) {
+    URL.revokeObjectURL(selectedPreviewObjectUrl);
+  }
+  selectedPreviewObjectUrl = URL.createObjectURL(file);
+  preview.src = selectedPreviewObjectUrl;
+});
 
 loadItem();
